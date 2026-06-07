@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>โลกของส้ม — The Orange Universe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --orange-deep: #c94a00;
+      --orange-vivid: #ff6b00;
+      --orange-bright: #ff8c2a;
+      --orange-light: #ffb86c;
+      --orange-pale: #fff3e0;
+      --cream: #fdf6ec;
+      --brown-dark: #2a1200;
+      --brown-mid: #5c2d0a;
+      --green-leaf: #3a6b35;
+      --white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Sarabun', sans-serif;
+      background: var(--cream);
+      color: var(--brown-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(253,246,236,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,74,0,0.12);
+      animation: slideDown .6s ease;
+    }
+    @keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 900;
+      color: var(--orange-deep);
+      letter-spacing: -1px;
+    }
+    .nav-logo span { color: var(--green-leaf); }
+
+    nav ul { list-style: none; display: flex; gap: 2.5rem; }
+    nav ul a {
+      text-decoration: none; color: var(--brown-mid);
+      font-weight: 500; font-size: 0.95rem;
+      letter-spacing: .03em;
+      transition: color .25s;
+    }
+    nav ul a:hover { color: var(--orange-vivid); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg-blob {
+      position: absolute; right: -10%; top: 50%; transform: translateY(-50%);
+      width: 65vw; height: 65vw; max-width: 700px; max-height: 700px;
+      background: radial-gradient(circle at 40% 40%, var(--orange-bright) 0%, var(--orange-vivid) 45%, var(--orange-deep) 100%);
+      border-radius: 50%;
+      opacity: .15;
+      animation: pulse 6s ease-in-out infinite alternate;
+    }
+    @keyframes pulse { from { transform: translateY(-50%) scale(1); } to { transform: translateY(-50%) scale(1.08); } }
+
+    .hero-text { position: relative; z-index: 2; }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: .8rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--orange-vivid);
+      border: 1.5px solid var(--orange-vivid);
+      padding: .35rem .85rem; border-radius: 99px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp .7s .2s ease both;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 900; line-height: 1.05;
+      color: var(--brown-dark);
+      animation: fadeUp .7s .35s ease both;
+    }
+    .hero-title em { color: var(--orange-vivid); font-style: italic; }
+    .hero-sub {
+      margin-top: 1.5rem;
+      font-size: 1.15rem; font-weight: 300; line-height: 1.8;
+      color: var(--brown-mid); max-width: 500px;
+      animation: fadeUp .7s .5s ease both;
+    }
+    .hero-cta {
+      margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp .7s .65s ease both;
+    }
+    .btn-primary {
+      background: var(--orange-vivid); color: #fff;
+      padding: .9rem 2.2rem; border-radius: 99px;
+      font-weight: 600; font-size: 1rem; text-decoration: none;
+      transition: background .25s, transform .2s, box-shadow .25s;
+      box-shadow: 0 6px 24px rgba(255,107,0,.35);
+    }
+    .btn-primary:hover { background: var(--orange-deep); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(201,74,0,.4); }
+    .btn-secondary {
+      color: var(--orange-vivid); padding: .9rem 2.2rem; border-radius: 99px;
+      font-weight: 600; font-size: 1rem; text-decoration: none;
+      border: 2px solid var(--orange-vivid);
+      transition: background .25s, color .25s, transform .2s;
+    }
+    .btn-secondary:hover { background: var(--orange-vivid); color: #fff; transform: translateY(-2px); }
+
+    /* big orange illustration */
+    .hero-visual {
+      position: relative; z-index: 2;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .orange-big {
+      width: min(380px, 45vw); height: min(380px, 45vw);
+      position: relative;
+      animation: floatUp 4s ease-in-out infinite alternate;
+    }
+    @keyframes floatUp { from { transform: translateY(0); } to { transform: translateY(-18px); } }
+
+    .orange-big svg { width: 100%; height: 100%; filter: drop-shadow(0 30px 60px rgba(201,74,0,.3)); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── STATS STRIP ── */
+    .stats-strip {
+      background: var(--orange-vivid);
+      color: #fff;
+      display: flex; justify-content: space-around; flex-wrap: wrap;
+      padding: 2.5rem 4rem; gap: 2rem;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem; font-weight: 900; display: block;
+    }
+    .stat-label { font-size: .9rem; font-weight: 300; opacity: .9; }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 7rem 4rem; }
+    .section-tag {
+      font-size: .75rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+      color: var(--orange-vivid); margin-bottom: .8rem; display: block;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900;
+      line-height: 1.15; margin-bottom: 1.5rem;
+    }
+    .section-lead {
+      font-size: 1.05rem; font-weight: 300; line-height: 1.85;
+      color: var(--brown-mid); max-width: 560px;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+      background: #fff;
+    }
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-image-wrap::before {
+      content: '';
+      position: absolute; inset: -16px -16px 16px 16px;
+      border: 3px solid var(--orange-light);
+      border-radius: 24px; z-index: 0;
+    }
+    .about-image-bg {
+      position: relative; z-index: 1;
+      background: linear-gradient(135deg, var(--orange-pale), var(--orange-light));
+      border-radius: 20px; padding: 3rem;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 360px;
+    }
+    .fruit-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem;
+      width: 100%;
+    }
+    .fruit-cell {
+      background: rgba(255,255,255,.6);
+      border-radius: 12px; padding: 1rem;
+      display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      font-size: .78rem; font-weight: 600; color: var(--brown-mid);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .fruit-cell:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(255,107,0,.2); }
+    .fruit-cell .emoji { font-size: 2rem; }
+
+    /* ── BENEFITS ── */
+    #benefits { background: var(--cream); }
+    .benefits-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+      gap: 2rem; margin-top: 3.5rem;
+    }
+    .benefit-card {
+      background: #fff;
+      border-radius: 20px; padding: 2.2rem;
+      border: 1px solid rgba(201,74,0,.1);
+      transition: transform .3s, box-shadow .3s;
+      position: relative; overflow: hidden;
+    }
+    .benefit-card::after {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--orange-bright), var(--orange-deep));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .4s ease;
+    }
+    .benefit-card:hover::after { transform: scaleX(1); }
+    .benefit-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(201,74,0,.12); }
+    .benefit-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+    .benefit-title { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 700; margin-bottom: .6rem; }
+    .benefit-desc { font-size: .93rem; line-height: 1.75; color: var(--brown-mid); font-weight: 300; }
+
+    /* ── VARIETIES ── */
+    #varieties { background: var(--brown-dark); color: var(--cream); }
+    #varieties .section-title { color: #fff; }
+    #varieties .section-lead { color: rgba(255,235,210,.75); }
+    .varieties-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap: 1.5rem; margin-top: 3.5rem;
+    }
+    .variety-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,183,107,.15);
+      border-radius: 20px; padding: 2rem;
+      transition: background .3s, transform .3s, border-color .3s;
+    }
+    .variety-card:hover {
+      background: rgba(255,107,0,.12);
+      border-color: var(--orange-bright);
+      transform: translateY(-6px);
+    }
+    .variety-emoji { font-size: 3rem; margin-bottom: 1rem; display: block; }
+    .variety-name { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--orange-light); margin-bottom: .5rem; }
+    .variety-origin { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,220,170,.5); margin-bottom: .8rem; }
+    .variety-desc { font-size: .9rem; line-height: 1.7; color: rgba(255,235,210,.7); font-weight: 300; }
+
+    /* ── NUTRITION ── */
+    #nutrition {
+      background: #fff;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+    }
+    .nutrition-table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+    .nutrition-table th, .nutrition-table td {
+      padding: .9rem 1rem; text-align: left;
+      border-bottom: 1px solid rgba(201,74,0,.1);
+      font-size: .92rem;
+    }
+    .nutrition-table th { font-weight: 600; color: var(--orange-deep); }
+    .nutrition-table tr:hover td { background: var(--orange-pale); }
+    .bar-wrap { background: var(--orange-pale); border-radius: 99px; height: 8px; width: 100%; margin-top: .4rem; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--orange-bright), var(--orange-deep)); animation: growBar 1.2s ease both; }
+    @keyframes growBar { from { width: 0 !important; } }
+
+    .nutrition-note {
+      margin-top: 1.5rem; font-size: .85rem; color: var(--brown-mid);
+      font-style: italic; line-height: 1.7;
+    }
+
+    /* ── SEASON ── */
+    #season { background: var(--orange-pale); }
+    .season-grid {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 1.5rem; margin-top: 3rem;
+    }
+    .season-card {
+      background: #fff; border-radius: 20px; padding: 1.8rem;
+      border: 1px solid rgba(201,74,0,.12);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .season-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(201,74,0,.1); }
+    .season-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--orange-deep); margin-bottom: .6rem; }
+    .season-months { font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--orange-bright); margin-bottom: .8rem; }
+    .season-card p { font-size: .88rem; line-height: 1.7; color: var(--brown-mid); }
+
+    /* ── STORAGE & TIPS ── */
+    #tips { background: #fff; }
+    .tips-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; }
+    .tip-block h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--orange-deep); margin-bottom: 1.2rem; }
+    .tip-list { list-style: none; display: flex; flex-direction: column; gap: .9rem; }
+    .tip-list li {
+      padding: 1rem 1.2rem; background: var(--cream);
+      border-radius: 12px; font-size: .92rem; line-height: 1.65;
+      border-left: 4px solid var(--orange-bright);
+      transition: border-color .25s, background .25s;
+    }
+    .tip-list li:hover { border-color: var(--orange-deep); background: var(--orange-pale); }
+
+    /* ── RECIPE PREVIEW ── */
+    #recipes {
+      background: linear-gradient(135deg, var(--orange-deep) 0%, var(--orange-vivid) 100%);
+      color: #fff; text-align: center;
+    }
+    #recipes .section-tag { color: rgba(255,255,255,.7); }
+    #recipes .section-title { color: #fff; margin-bottom: 1rem; }
+    #recipes .section-lead { color: rgba(255,255,255,.8); margin: 0 auto 3rem; }
+    .recipe-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap: 1.5rem; }
+    .recipe-card {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 20px; padding: 2rem;
+      transition: background .3s, transform .3s;
+    }
+    .recipe-card:hover { background: rgba(255,255,255,.22); transform: translateY(-5px); }
+    .recipe-card .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .recipe-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: .6rem; }
+    .recipe-card p { font-size: .87rem; opacity: .85; line-height: 1.65; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--brown-dark); color: rgba(255,235,210,.6);
+      text-align: center; padding: 3rem 4rem;
+    }
+    footer .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; font-weight: 900; color: var(--orange-light);
+      margin-bottom: .8rem;
+    }
+    footer p { font-size: .88rem; line-height: 1.7; }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      nav ul { gap: 1.2rem; }
+      #hero, #about, #nutrition { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; gap: 3rem; }
+      .hero-visual { order: -1; }
+      section { padding: 4rem 1.5rem; }
+      .stats-strip { padding: 2rem 1.5rem; }
+      .season-grid { grid-template-columns: 1fr 1fr; }
+      .tips-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 580px) {
+      nav ul { display: none; }
+      .season-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">ส้ม<span>●</span></div>
+    <ul>
+      <li><a href="#about">เกี่ยวกับ</a></li>
+      <li><a href="#benefits">ประโยชน์</a></li>
+      <li><a href="#varieties">สายพันธุ์</a></li>
+      <li><a href="#nutrition">โภชนาการ</a></li>
+      <li><a href="#recipes">สูตรอาหาร</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg-blob"></div>
+    <div class="hero-text">
+      <span class="hero-eyebrow">🍊 ผลไม้แห่งธรรมชาติ</span>
+      <h1 class="hero-title">โลกแห่ง<br /><em>ส้มสีทอง</em><br />ที่คุณต้องรู้จัก</h1>
+      <p class="hero-sub">สำรวจทุกมิติของส้ม ตั้งแต่ต้นกำเนิด สายพันธุ์หลากหลาย คุณค่าทางโภชนาการ ไปจนถึงเคล็ดลับการเลือกและเก็บรักษาที่ถูกต้อง</p>
+      <div class="hero-cta">
+        <a href="#about" class="btn-primary">เริ่มสำรวจ</a>
+        <a href="#varieties" class="btn-secondary">ดูสายพันธุ์</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="orange-big">
+        <svg viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- leaf -->
+          <path d="M150 40 C160 10 200 5 210 35 C195 55 165 50 150 40Z" fill="#3a6b35"/>
+          <path d="M150 40 L165 25" stroke="#2d5229" stroke-width="2" stroke-linecap="round"/>
+          <!-- fruit shadow -->
+          <ellipse cx="152" cy="262" rx="80" ry="16" fill="rgba(201,74,0,0.18)"/>
+          <!-- fruit body -->
+          <circle cx="150" cy="160" r="110" fill="url(#grad1)"/>
+          <!-- highlight -->
+          <ellipse cx="110" cy="120" rx="32" ry="22" fill="rgba(255,255,255,0.18)" transform="rotate(-20 110 120)"/>
+          <!-- segments lines -->
+          <path d="M150 50 Q80 130 150 270" stroke="rgba(201,74,0,0.2)" stroke-width="1.5" fill="none"/>
+          <path d="M150 50 Q220 130 150 270" stroke="rgba(201,74,0,0.2)" stroke-width="1.5" fill="none"/>
+          <path d="M60 100 Q150 170 240 100" stroke="rgba(201,74,0,0.15)" stroke-width="1.5" fill="none"/>
+          <path d="M55 185 Q150 140 245 185" stroke="rgba(201,74,0,0.15)" stroke-width="1.5" fill="none"/>
+          <!-- navel spot -->
+          <circle cx="150" cy="260" r="12" fill="rgba(201,74,0,0.35)"/>
+          <circle cx="150" cy="260" r="6" fill="rgba(201,74,0,0.5)"/>
+          <defs>
+            <radialGradient id="grad1" cx="38%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#ffb347"/>
+              <stop offset="50%" stop-color="#ff7f00"/>
+              <stop offset="100%" stop-color="#c94a00"/>
+            </radialGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-strip reveal">
+    <div class="stat"><span class="stat-num">600+</span><span class="stat-label">สายพันธุ์ทั่วโลก</span></div>
+    <div class="stat"><span class="stat-num">70mg</span><span class="stat-label">วิตามินซีต่อลูก</span></div>
+    <div class="stat"><span class="stat-num">4,000+</span><span class="stat-label">ปีของประวัติศาสตร์</span></div>
+    <div class="stat"><span class="stat-num">80%</span><span class="stat-label">น้ำในผลส้ม</span></div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-image-wrap reveal">
+      <div class="about-image-bg">
+        <div class="fruit-grid">
+          <div class="fruit-cell"><span class="emoji">🍊</span>ส้มเขียวหวาน</div>
+          <div class="fruit-cell"><span class="emoji">🍋</span>มะนาว</div>
+          <div class="fruit-cell"><span class="emoji">🍈</span>ส้มโอ</div>
+          <div class="fruit-cell"><span class="emoji">🌿</span>ใบส้ม</div>
+          <div class="fruit-cell"><span class="emoji">🌸</span>ดอกส้ม</div>
+          <div class="fruit-cell"><span class="emoji">🫙</span>แยม</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="section-tag">ต้นกำเนิด & ประวัติ</span>
+      <h2 class="section-title">ส้ม คือใคร<br />มาจากไหน?</h2>
+      <p class="section-lead">ส้ม (Citrus) เป็นพืชในวงศ์ Rutaceae มีถิ่นกำเนิดในทวีปเอเชียตะวันออกเฉียงใต้และเอเชียใต้ มีอายุกว่า 4,000 ปี ก่อนแพร่กระจายสู่ทั่วโลกผ่านเส้นทางสายไหมและการค้าขายทางทะเล</p>
+      <p class="section-lead" style="margin-top:1rem">วันนี้ส้มถูกปลูกในกว่า 140 ประเทศ และเป็นผลไม้ที่มีการผลิตมากที่สุดในโลก รองจากกล้วย โดยประเทศไทยเองก็มีส้มพันธุ์พื้นเมืองที่มีชื่อเสียง เช่น ส้มสายน้ำผึ้ง และ ส้มเขียวหวาน</p>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section id="benefits">
+    <div class="reveal" style="text-align:center">
+      <span class="section-tag">ทำไมต้องกินส้ม</span>
+      <h2 class="section-title">ประโยชน์มหาศาล<br />ในผลเดียว</h2>
+      <p class="section-lead" style="margin: 0 auto">ส้มไม่ได้มีดีแค่รสชาติ แต่ยังเต็มไปด้วยสารอาหารและสารต้านอนุมูลอิสระที่ร่างกายต้องการ</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal">
+        <span class="benefit-icon">🛡️</span>
+        <h3 class="benefit-title">เสริมระบบภูมิคุ้มกัน</h3>
+        <p class="benefit-desc">วิตามินซีในส้มช่วยกระตุ้นการผลิตเม็ดเลือดขาว ต่อสู้กับเชื้อโรคและไวรัส ลดความเสี่ยงหวัดและไข้หวัดใหญ่ได้อย่างมีประสิทธิภาพ</p>
+      </div>
+      <div class="benefit-card reveal">
+        <span class="benefit-icon">❤️</span>
+        <h3 class="benefit-title">ดีต่อหัวใจ</h3>
+        <p class="benefit-desc">โพแทสเซียมและสารฟลาโวนอยด์ในส้มช่วยลดความดันโลหิต ลดคอเลสเตอรอล และลดความเสี่ยงโรคหัวใจและหลอดเลือด</p>
+      </div>
+      <div class="benefit-card reveal">
+        <span class="benefit-icon">✨</span>
+        <h3 class="benefit-title">ผิวพรรณสวยงาม</h3>
+        <p class="benefit-desc">คอลลาเจนสร้างได้ด้วยวิตามินซี! ส้มช่วยให้ผิวเนียนนุ่ม ลดริ้วรอย และป้องกันความเสียหายจากรังสีอัลตราไวโอเลต</p>
+      </div>
+      <div class="benefit-card reveal">
+        <span class="benefit-icon">🧠</span>
+        <h3 class="benefit-title">บำรุงสมอง</h3>
+        <p class="benefit-desc">สารฟลาโวนอยด์อย่าง Hesperidin ช่วยเพิ่มการไหลเวียนเลือดในสมอง ลดความเสี่ยงภาวะสมองเสื่อมและช่วยให้ความจำดีขึ้น</p>
+      </div>
+      <div class="benefit-card reveal">
+        <span class="benefit-icon">⚖️</span>
+        <h3 class="benefit-title">ควบคุมน้ำหนัก</h3>
+        <p class="benefit-desc">ส้มมีแคลอรีต่ำและมีใยอาหารสูง ช่วยให้รู้สึกอิ่มนาน ควบคุมน้ำตาลในเลือด และช่วยในการลดน้ำหนักอย่างสุขภาพดี</p>
+      </div>
+      <div class="benefit-card reveal">
+        <span class="benefit-icon">🦴</span>
+        <h3 class="benefit-title">กระดูกแข็งแรง</h3>
+        <p class="benefit-desc">แคลเซียมและวิตามินดีในส้มทำงานร่วมกันเพื่อเสริมสร้างกระดูกและฟัน ป้องกันโรคกระดูกพรุนในระยะยาว</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VARIETIES -->
+  <section id="varieties">
+    <div class="reveal">
+      <span class="section-tag">สายพันธุ์ยอดนิยม</span>
+      <h2 class="section-title">รู้จักส้มนานาพันธุ์</h2>
+      <p class="section-lead">ส้มมีมากกว่า 600 สายพันธุ์ทั่วโลก แต่ละพันธุ์มีรสชาติ เนื้อสัมผัส และคุณสมบัติที่แตกต่างกันอย่างน่าสนใจ</p>
+    </div>
+    <div class="varieties-grid">
+      <div class="variety-card reveal">
+        <span class="variety-emoji">🍊</span>
+        <div class="variety-name">ส้มเขียวหวาน</div>
+        <div class="variety-origin">ไทย · เอเชียตะวันออกเฉียงใต้</div>
+        <p class="variety-desc">พันธุ์ยอดนิยมของไทย เปลือกบางสีเขียว เนื้อฉ่ำหวานอมเปรี้ยว หาได้ง่ายตลอดทั้งปี</p>
+      </div>
+      <div class="variety-card reveal">
+        <span class="variety-emoji">🍊</span>
+        <div class="variety-name">ส้มสายน้ำผึ้ง</div>
+        <div class="variety-origin">เชียงใหม่ · ไทยเหนือ</div>
+        <p class="variety-desc">ส้มพันธุ์เหนือของไทย รสหวานน้ำผึ้ง กลิ่นหอมอ่อนๆ เนื้อละเอียด นิยมส่งออกต่างประเทศ</p>
+      </div>
+      <div class="variety-card reveal">
+        <span class="variety-emoji">🍊</span>
+        <div class="variety-name">เนเวล ออเรนจ์</div>
+        <div class="variety-origin">บราซิล · สหรัฐอเมริกา</div>
+        <p class="variety-desc">ส้มสะดือขนาดใหญ่ ไม่มีเมล็ด เนื้อหวานฉ่ำ นิยมรับประทานสด และคั้นน้ำ</p>
+      </div>
+      <div class="variety-card reveal">
+        <span class="variety-emoji">🟣</span>
+        <div class="variety-name">บลัด ออเรนจ์</div>
+        <div class="variety-origin">ซิซิลี · อิตาลี</div>
+        <p class="variety-desc">ส้มเนื้อแดง มีสีจากสาร Anthocyanin รสเปรี้ยวหวานพร้อมกลิ่นราสเบอร์รี่จางๆ หายากและมีคุณค่าสูง</p>
+      </div>
+      <div class="variety-card reveal">
+        <span class="variety-emoji">🍈</span>
+        <div class="variety-name">ส้มโอ</div>
+        <div class="variety-origin">เอเชียตะวันออกเฉียงใต้</div>
+        <p class="variety-desc">ส้มขนาดใหญ่ที่สุดในตระกูล Citrus เปลือกหนา เนื้อหวานหรือเปรี้ยว มีสารต้านอนุมูลอิสระสูง</p>
+      </div>
+      <div class="variety-card reveal">
+        <span class="variety-emoji">🟡</span>
+        <div class="variety-name">มะนาว</div>
+        <div class="variety-origin">เอเชียใต้ · ทั่วโลก</div>
+        <p class="variety-desc">สมาชิกตระกูลส้มที่ขาดไม่ได้ในครัวไทย วิตามินซีสูงมาก กลิ่นหอมสดชื่น ใช้ได้ทั้งอาหารและเครื่องดื่ม</p>
+      </div>
+      <div class="variety-card reveal">
+        <span class="variety-emoji">🍋</span>
+        <div class="variety-name">เลมอน</div>
+        <div class="variety-origin">เอเชียใต้ · เมดิเตอร์เรเนียน</div>
+        <p class="variety-desc">รสเปรี้ยวจัด กลิ่นหอม นิยมใช้ในอาหารตะวันตก เบเกอรี่ และเครื่องดื่ม น้ำมันเปลือกเลมอนเป็นที่ต้องการสูง</p>
+      </div>
+      <div class="variety-card reveal">
+        <span class="variety-emoji">🍊</span>
+        <div class="variety-name">แทนเจอรีน</div>
+        <div class="variety-origin">โมร็อกโก · จีน</div>
+        <p class="variety-desc">ส้มเล็กเปลือกหลวม ปอกง่าย รสหวานอ่อนๆ กลิ่นหอม นิยมรับประทานเป็นของว่างและของขวัญวันตรุษจีน</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUTRITION -->
+  <section id="nutrition">
+    <div class="reveal">
+      <span class="section-tag">คุณค่าทางโภชนาการ</span>
+      <h2 class="section-title">ส้ม 1 ลูก<br />ให้อะไรบ้าง?</h2>
+      <p class="section-lead">ส้มขนาดกลาง (180 กรัม) ให้สารอาหารที่ครบถ้วนและสมดุล เหมาะสำหรับทุกช่วงวัย</p>
+      <table class="nutrition-table">
+        <thead><tr><th>สารอาหาร</th><th>ปริมาณ</th><th>% ค่าแนะนำ/วัน</th></tr></thead>
+        <tbody>
+          <tr><td>พลังงาน</td><td>85 กิโลแคลอรี</td><td>4%</td></tr>
+          <tr><td>คาร์โบไฮเดรต</td><td>21 กรัม</td><td>8%</td></tr>
+          <tr><td>ใยอาหาร</td><td>4.3 กรัม</td><td>17%</td></tr>
+          <tr><td>วิตามินซี</td><td>96 มก.</td><td>107%</td></tr>
+          <tr><td>โพแทสเซียม</td><td>326 มก.</td><td>9%</td></tr>
+          <tr><td>โฟเลต</td><td>48 ไมโครกรัม</td><td>12%</td></tr>
+          <tr><td>แคลเซียม</td><td>72 มก.</td><td>7%</td></tr>
+        </tbody>
+      </table>
+      <p class="nutrition-note">* ค่าแนะนำต่อวันอ้างอิงจากอาหาร 2,000 กิโลแคลอรี/วัน สำหรับผู้ใหญ่ทั่วไป</p>
+    </div>
+    <div class="reveal">
+      <span class="section-tag">สัดส่วนสารอาหาร</span>
+      <h2 class="section-title" style="font-size:1.8rem">วิตามินในส้มที่โดดเด่น</h2>
+      <div style="margin-top:2rem">
+        <div style="margin-bottom:1.5rem">
+          <div style="display:flex;justify-content:space-between;font-size:.9rem;font-weight:600;margin-bottom:.5rem"><span>วิตามินซี</span><span style="color:var(--orange-vivid)">107%</span></div>
+          <div class="bar-wrap"><div class="bar-fill" style="width:100%"></div></div>
+        </div>
+        <div style="margin-bottom:1.5rem">
+          <div style="display:flex;justify-content:space-between;font-size:.9rem;font-weight:600;margin-bottom:.5rem"><span>ใยอาหาร</span><span style="color:var(--orange-vivid)">17%</span></div>
+          <div class="bar-wrap"><div class="bar-fill" style="width:17%"></div></div>
+        </div>
+        <div style="margin-bottom:1.5rem">
+          <div style="display:flex;justify-content:space-between;font-size:.9rem;font-weight:600;margin-bottom:.5rem"><span>โฟเลต</span><span style="color:var(--orange-vivid)">12%</span></div>
+          <div class="bar-wrap"><div class="bar-fill" style="width:12%"></div></div>
+        </div>
+        <div style="margin-bottom:1.5rem">
+          <div style="display:flex;justify-content:space-between;font-size:.9rem;font-weight:600;margin-bottom:.5rem"><span>โพแทสเซียม</span><span style="color:var(--orange-vivid)">9%</span></div>
+          <div class="bar-wrap"><div class="bar-fill" style="width:9%"></div></div>
+        </div>
+        <div style="margin-bottom:1.5rem">
+          <div style="display:flex;justify-content:space-between;font-size:.9rem;font-weight:600;margin-bottom:.5rem"><span>แคลเซียม</span><span style="color:var(--orange-vivid)">7%</span></div>
+          <div class="bar-wrap"><div class="bar-fill" style="width:7%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEASON -->
+  <section id="season">
+    <div class="reveal" style="text-align:center;margin-bottom:1rem">
+      <span class="section-tag">ฤดูกาลส้มในไทย</span>
+      <h2 class="section-title">รู้จักฤดูกาล<br />เพื่อส้มที่ดีที่สุด</h2>
+      <p class="section-lead" style="margin:0 auto">ส้มแต่ละพันธุ์มีช่วงเวลาที่รสชาติดีที่สุด การรู้จักฤดูกาลช่วยให้คุณได้ส้มสดอร่อยทุกครั้ง</p>
+    </div>
+    <div class="season-grid">
+      <div class="season-card reveal">
+        <div style="font-size:2rem;margin-bottom:.5rem">🌸</div>
+        <h3>ฤดูใบไม้ผลิ</h3>
+        <div class="season-months">มีนาคม — พฤษภาคม</div>
+        <p>ช่วงออกดอกของส้มหลายพันธุ์ น้ำมันหอมระเหยจากดอกส้มใช้ทำน้ำหอมระดับโลก ส้มมะกรูดเริ่มให้ผลสมบูรณ์</p>
+      </div>
+      <div class="season-card reveal">
+        <div style="font-size:2rem;margin-bottom:.5rem">☀️</div>
+        <h3>ฤดูร้อน</h3>
+        <div class="season-months">มิถุนายน — สิงหาคม</div>
+        <p>มะนาวให้ผลดีมาก เปรี้ยวจัดหอมฉุน ส้มโอเริ่มให้ผล น้ำส้มคั้นสดเป็นที่นิยมในหน้าร้อน</p>
+      </div>
+      <div class="season-card reveal">
+        <div style="font-size:2rem;margin-bottom:.5rem">🍂</div>
+        <h3>ฤดูใบไม้ร่วง</h3>
+        <div class="season-months">กันยายน — พฤศจิกายน</div>
+        <p>ส้มสายน้ำผึ้งจากเชียงใหม่เริ่มออกผล ส้มโอสุกเต็มที่ ส้มโอทับทิมสยามให้รสหวานฉ่ำที่สุด</p>
+      </div>
+      <div class="season-card reveal">
+        <div style="font-size:2rem;margin-bottom:.5rem">❄️</div>
+        <h3>ฤดูหนาว</h3>
+        <div class="season-months">ธันวาคม — กุมภาพันธ์</div>
+        <p>พีคของส้มเขียวหวาน ส้มสายน้ำผึ้งรสดีที่สุด อากาศเย็นทำให้น้ำตาลในส้มสะสมมากขึ้น</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPS -->
+  <section id="tips">
+    <div class="reveal" style="text-align:center;margin-bottom:1rem">
+      <span class="section-tag">เคล็ดลับจากผู้เชี่ยวชาญ</span>
+      <h2 class="section-title">เลือกและเก็บรักษา<br />อย่างมืออาชีพ</h2>
+    </div>
+    <div class="tips-grid">
+      <div class="reveal">
+        <h3>🔍 วิธีเลือกส้มที่ดี</h3>
+        <ul class="tip-list">
+          <li>เลือกส้มที่รู้สึกหนักในมือ น้ำหนักดีแสดงว่ามีน้ำมาก</li>
+          <li>บีบเบาๆ เปลือกควรแน่น ไม่นุ่มเกินไปหรือแข็งเกินไป</li>
+          <li>สีของเปลือกไม่ได้บ่งบอกความสุก — ดมกลิ่นที่ขั้วแทน</li>
+          <li>หลีกเลี่ยงส้มที่มีรอยช้ำ รู หรือเชื้อราบนเปลือก</li>
+          <li>เปลือกที่บางและเรียบมักให้น้ำมากกว่าเปลือกหยาบ</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <h3>🧊 วิธีเก็บรักษา</h3>
+        <ul class="tip-list">
+          <li>เก็บที่อุณหภูมิห้องได้ 1-2 สัปดาห์ หรือตู้เย็นได้ 4-6 สัปดาห์</li>
+          <li>ไม่ต้องใส่ถุงปิดสนิท — ส้มต้องการอากาศถ่ายเท</li>
+          <li>ปอกแล้วเก็บในภาชนะปิดในตู้เย็น กินภายใน 3-4 วัน</li>
+          <li>น้ำส้มคั้นแช่แข็งได้นาน 4 เดือน ไม่เสียคุณค่าอาหาร</li>
+          <li>เปลือกส้มแห้งเก็บในขวดปิดสนิทได้นาน 1 ปี</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECIPES -->
+  <section id="recipes">
+    <span class="section-tag">ไอเดียในครัว</span>
+    <h2 class="section-title">เมนูส้มที่ต้องลอง</h2>
+    <p class="section-lead">จากเครื่องดื่มไปจนถึงอาหารหลัก ส้มคือวัตถุดิบอเนกประสงค์ที่เพิ่มความสดชื่นได้ทุกเมนู</p>
+    <div class="recipe-cards">
+      <div class="recipe-card reveal">
+        <div class="icon">🥤</div>
+        <h3>น้ำส้มคั้นสด</h3>
+        <p>คั้นสดทันที ดื่มภายใน 20 นาทีเพื่อรับวิตามินซีครบถ้วน เติมขิงหรือมิ้นต์เพื่อรสชาติพิเศษ</p>
+      </div>
+      <div class="recipe-card reveal">
+        <div class="icon">🥗</div>
+        <h3>สลัดส้มมะนาว</h3>
+        <p>ผสมส้มหั่นกับสลัดกรีน วอลนัท เฟต้าชีส น้ำสลัดน้ำส้มผสมน้ำมันมะกอก รสเปรี้ยวหวานสดชื่น</p>
+      </div>
+      <div class="recipe-card reveal">
+        <div class="icon">🍰</div>
+        <h3>เค้กส้มฝรั่ง</h3>
+        <p>เนื้อเค้กนุ่มหอม ผสมน้ำส้มและผิวส้มขูด ราดด้วยกลาซส้มหวานอมเปรี้ยว หอมกรุ่นน่ารับประทาน</p>
+      </div>
+      <div class="recipe-card reveal">
+        <div class="icon">🍊</div>
+        <h3>แยมส้มโฮมเมด</h3>
+        <p>ต้มส้มกับน้ำตาลและเพคติน เก็บในขวดแก้วฆ่าเชื้อ ได้แยมหอมหวานสำหรับทาขนมปังทุกเช้า</p>
+      </div>
+      <div class="recipe-card reveal">
+        <div class="icon">🍗</div>
+        <h3>ไก่ซอสส้ม</h3>
+        <p>เมนูอาหารหลักที่ใช้น้ำส้มผสมซีอิ๊วและน้ำผึ้ง หมักไก่แล้วย่างหรือทอด ซอสส้มเคลือบเนื้อหอมหวาน</p>
+      </div>
+      <div class="recipe-card reveal">
+        <div class="icon">🍹</div>
+        <h3>ส้มปั่นเลมอนเนด</h3>
+        <p>ปั่นส้มกับมะนาว น้ำผึ้ง และน้ำแข็ง เติมโซดาเพื่อความซ่า เสิร์ฟพร้อมใบมิ้นต์สดๆ</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">🍊 โลกของส้ม</div>
+    <p>ข้อมูลเกี่ยวกับส้มครบถ้วน · ประโยชน์ · สายพันธุ์ · โภชนาการ · เคล็ดลับ</p>
+    <p style="margin-top:.5rem;font-size:.8rem;opacity:.5">สร้างด้วยความรักต่อผลไม้สีส้ม 🧡</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
